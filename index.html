@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凱比的喜宴菜單</title>
+<style>
+:root{--paper:#faf5ea;--card:#fffdf8;--ink:#273e3b;--red:#a83228;--dark:#75251e;--muted:#52635d;--line:#dfd3c2;--soft:#f2e3d1;--green:#28645a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55}
+body:before{content:"";display:block;height:7px;background:linear-gradient(90deg,#a83228 0 68%,#28645a 68%)}
+main{max-width:1120px;margin:auto;padding:28px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 0 24px}
+.kicker{color:var(--red);font-weight:750;letter-spacing:.13em;font-size:.84rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.2;color:var(--dark);margin:7px 0}
+h2{font-size:1.55rem;color:var(--dark)}h3{font-size:1.25rem;color:var(--dark)}
+.sub{color:var(--muted);font-size:.95rem;font-weight:450}
+header .sub{font-size:1.15rem}
+.seal{width:105px;height:105px;flex:none;color:var(--red)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.steps span{background:var(--soft);border-radius:30px;padding:7px 15px;color:var(--dark);font-size:.9rem;font-weight:650}
+section,.dish{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+section{margin-bottom:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.dish{min-width:0}
+.dish-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.num{color:var(--red);font-size:.82rem;font-weight:750;letter-spacing:.08em}
+.field{display:flex;flex-direction:column;gap:5px;margin-top:12px;min-width:0}
+label{font-size:1rem;font-weight:700}
+label small{font-weight:500;color:var(--muted);font-size:.82rem}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;min-width:0;border:1px solid #c9bba8;border-radius:9px;background:#fff;color:var(--ink);padding:10px 12px}
+input::placeholder,textarea::placeholder{color:#737c75}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #68a59c;outline-offset:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plate{width:91px;height:91px;flex:none;display:grid;place-items:center;background:#ead9c3;border-radius:50%}
+.plate-inner{width:73px;height:73px;border:5px double #fff7e8;border-radius:50%;background:#b43b30;box-shadow:0 2px 5px #65432944;position:relative}
+.plate-inner:after{content:"";position:absolute;inset:13%;border:1px solid #ffffff99;border-radius:inherit}
+.plate-inner.oval{height:48px;border-radius:50%}
+.hint{font-size:.83rem;color:var(--muted);margin-top:6px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink)}
+button.primary{background:var(--red);color:white;border-color:var(--red)}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.55;cursor:default}
+#result{border-top:4px solid var(--green)}
+.result-menu{margin:14px 0;background:#f6eddd;padding:16px;border-radius:12px}
+.result-menu h3{margin-bottom:8px}
+.result-menu ol{margin:0;padding-left:24px}
+.result-menu li{margin:5px 0;overflow-wrap:anywhere}
+textarea{resize:vertical;min-height:135px;line-height:1.55}
+#status{color:var(--green);font-weight:650;font-size:.9rem;min-height:1.5em}
+.error{color:var(--red)!important}
+footer{color:var(--muted);font-size:.82rem;margin-top:22px}
+.print-only{display:none}
+[hidden]{display:none!important}
+@media(max-width:740px){main{padding:20px 15px 40px}.dishes,.fields{grid-template-columns:1fr;gap:12px}section,.dish{padding:17px}.seal{width:66px;height:66px}header{gap:9px}.plate{width:70px;height:70px}.plate-inner{width:56px;height:56px}}
+@media print{body{background:white}body:before,main,footer{display:none!important}.print-only{display:block;padding:18mm;color:#222}.print-only h1{font-size:26pt}.print-only li{margin:10pt 0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">臺灣文化體驗 · TAIWANESE BANQUET</div><h1>凱比的喜宴菜單</h1><p class="sub">Kebbi’s Wedding Banquet Menu</p></div>
+<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="1"/><text x="50" y="66" text-anchor="middle" font-size="48" font-weight="bold" fill="currentColor">喜</text></svg>
+</header>
+<div class="steps" aria-label="活動步驟"><span>01 填菜單 · Menu</span><span>02 選擺盤 · Plates</span><span>03 生成指令 · AI prompt</span></div>
+<form id="menuForm">
+<section>
+<h2>小組菜單</h2><p class="sub">Your team menu</p>
+<div class="fields">
+<div class="field"><label for="group">組別 <small>Group</small></label><input id="group" name="group" maxlength="40" placeholder="例如 A 組 / Team A"></div>
+<div class="field"><label for="menuName">菜單名稱 <small>Menu name</small></label><input id="menuName" name="menuName" maxlength="60" placeholder="例如 幸福滿桌"></div>
+</div>
+</section>
+<div id="dishes" class="dishes"></div>
+<section>
+<h2>完成菜單</h2><p class="sub">Generate a prompt for your two dishes.</p>
+<div class="field"><label for="language">指令語言 <small>Prompt language</small></label><select id="language" name="language"><option value="zh">中文 Chinese</option><option value="en">英文 English</option></select></div>
+<div class="actions"><button type="submit" class="primary">生成 AI 指令 · Generate prompt</button><button type="button" id="reset">清除重填 · Start over</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section id="result" hidden>
+<h2>你的菜單與 AI 指令</h2><p class="sub">Your menu and AI prompt</p>
+<div class="result-menu"><h3 id="previewTitle"></h3><ol id="previewList"></ol></div>
+<div class="field"><label for="prompt">複製後貼到 AI 圖片工具 <small>Copy into an AI image tool</small></label><textarea id="prompt" readonly></textarea></div>
+<div class="actions"><button type="button" class="primary" id="copy">複製指令 · Copy prompt</button><button type="button" id="print">列印菜單 · Print menu</button></div>
+</section>
+<footer>資料保存在目前的瀏覽器中。共用設備完成後可按「清除重填」。<br>Saved in this browser. Use “Start over” for the next group.</footer>
+</form>
+</main>
+<div class="print-only" id="printMenu"><h1 id="printTitle"></h1><p id="printGroup"></p><ol id="printList"></ol></div>
+<template id="dishTemplate">
+<article class="dish">
+<div class="dish-head"><div><div class="num dish-num"></div><h3 class="dish-title"></h3><p class="sub dish-en"></p></div><div class="plate" aria-hidden="true"><div class="plate-inner"></div></div></div>
+<div class="field"><label class="preset-label">選擇菜色 <small>Choose a dish</small></label><select class="preset"></select></div>
+<div class="field"><label class="name-label">菜名 <small>Dish name</small></label><input class="dish-name" required maxlength="80" placeholder="輸入菜名 / Dish name"></div>
+<div class="field"><label class="ingredients-label">主要食材 <small>Main ingredients</small></label><input class="ingredients" required maxlength="120" placeholder="例如 魚、青蔥 / fish, scallions"></div>
+<div class="field"><label class="meaning-label">我們選的＿＿象徵＿＿ <small>Symbolism, if known</small></label><input class="meaning" maxlength="100" placeholder="例如 魚象徵年年有餘"></div>
+<div class="pair">
+<div class="field"><label class="color-label">盤子顏色 <small>Color</small></label><select class="color"><option value="紅色">紅色 Red</option><option value="白色">白色 White</option><option value="金色">金色 Gold</option><option value="藍色">藍色 Blue</option><option value="綠色">綠色 Green</option></select></div>
+<div class="field"><label class="shape-label">盤子形狀 <small>Shape</small></label><select class="shape"><option value="圓形">圓形 Round</option><option value="橢圓形">橢圓形 Oval</option></select></div>
+</div>
+</article>
+</template>
+<script>
+const presets=[
+ {name:"清蒸蔥油石斑魚",en:"Steamed fish with scallions",ingredients:"石斑魚、青蔥",meaning:"我們選的魚象徵年年有餘。"},
+ {name:"竹笙燉全雞",en:"Chicken soup with bamboo fungus",ingredients:"全雞、竹笙",meaning:""},
+ {name:"螃蟹米糕",en:"Crab with glutinous rice",ingredients:"螃蟹、糯米",meaning:""},
+ {name:"湯圓",en:"Tangyuan",ingredients:"糯米",meaning:"我們選的湯圓象徵團圓美滿。"}
+];
+const form=document.getElementById("menuForm"), host=document.getElementById("dishes");
+const result=document.getElementById("result"), statusLine=document.getElementById("status");
+const storageKey="kebbi-banquet-menu-v1";
+const colors={"紅色":"#b43b30","白色":"#fffdf5","金色":"#c39a40","藍色":"#387ba1","綠色":"#438568"};
+for(let i=0;i<2;i++){
+ const card=document.getElementById("dishTemplate").content.firstElementChild.cloneNode(true);
+ card.querySelector(".dish-num").textContent="DISH 0"+(i+1);
+ card.querySelector(".dish-title").textContent=i===0?"老師指定的菜":"小組設計的菜";
+ card.querySelector(".dish-en").textContent=i===0?"Teacher assigned dish":"Your team’s dish";
+ const classes=["preset","dish-name","ingredients","meaning","color","shape"];
+ classes.forEach((c)=>{const field=card.querySelector("."+c);field.name=c+(i+1);field.id=field.name;card.querySelector("."+({"dish-name":"name","preset":"preset","ingredients":"ingredients","meaning":"meaning","color":"color","shape":"shape"}[c])+"-label").htmlFor=field.id;});
+ const select=card.querySelector(".preset");
+ select.add(new Option("選擇菜色 / Choose a dish",""));
+ presets.forEach((p,j)=>select.add(new Option(p.name+" · "+p.en,String(j))));
+ select.add(new Option("自己填寫 / Enter your own","custom"));
+ select.addEventListener("change",()=>{
+  const p=select.value!==""&&select.value!=="custom"?presets[Number(select.value)]:null;
+  card.querySelector(".dish-name").value=p?p.name:"";
+  card.querySelector(".ingredients").value=p?p.ingredients:"";
+  card.querySelector(".meaning").value=p?p.meaning:"";
+  update();
+ });
+ host.appendChild(card);
+}
+function values(){return Object.fromEntries(new FormData(form).entries());}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(values()));}catch(e){}}
+function update(){
+ document.querySelectorAll(".dish").forEach(card=>{
+  const p=card.querySelector(".plate-inner");
+  p.style.background=colors[card.querySelector(".color").value];
+  p.style.borderColor=card.querySelector(".color").value==="白色"?"#cbbfac":"#fff7e8";
+  p.classList.toggle("oval",card.querySelector(".shape").value==="橢圓形");
+ });
+ result.hidden=true;statusLine.textContent="";statusLine.classList.remove("error");save();
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+ if(saved)for(const [key,val] of Object.entries(saved)){const el=form.elements.namedItem(key);if(el)el.value=val;}
+}catch(e){}
+form.addEventListener("input",update);
+form.addEventListener("change",update);
+function makeList(target,v){
+ target.replaceChildren();
+ for(let i=1;i<=2;i++){
+  const li=document.createElement("li");
+  li.textContent=v["dish-name"+i]+" · "+v["ingredients"+i]+" · "+v["color"+i]+v["shape"+i]+"盤"+(v["meaning"+i]?" · "+v["meaning"+i]:"");
+  target.appendChild(li);
+ }
+}
+function englishColor(v){return {"紅色":"red","白色":"white","金色":"gold","藍色":"blue","綠色":"green"}[v];}
+function englishShape(v){return v==="圓形"?"round":"oval";}
+form.addEventListener("submit",e=>{
+ e.preventDefault();const v=values();
+ if(v["dish-name1"].trim()===v["dish-name2"].trim()){
+  statusLine.textContent="請選兩道不同的菜。 Choose two different dishes.";statusLine.classList.add("error");return;
+ }
+ const a=v["dish-name1"].trim(),b=v["dish-name2"].trim(),ia=v.ingredients1.trim(),ib=v.ingredients2.trim();
+ const prompt=v.language==="en"
+  ?"Create a clear, colorful illustration of two Taiwanese wedding banquet dishes on a round table. Show "+a+" (main ingredients: "+ia+") on a "+englishShape(v.shape1)+" "+englishColor(v.color1)+" plate, and "+b+" (main ingredients: "+ib+") on a "+englishShape(v.shape2)+" "+englishColor(v.color2)+" plate. Make both dishes easy to see. Do not add text."
+  :"請畫出兩道臺灣婚宴料理，放在婚宴圓桌上。第一道是"+a+"，主要食材是"+ia+"，放在"+v.color1+v.shape1+"盤子裡。第二道是"+b+"，主要食材是"+ib+"，放在"+v.color2+v.shape2+"盤子裡。請畫成清楚的彩色插畫，讓兩道菜都容易看見，不要加入文字。";
+ const title=v.menuName.trim()||"我們的喜宴菜單";
+ document.getElementById("previewTitle").textContent=title;
+ document.getElementById("printTitle").textContent=title;
+ document.getElementById("printGroup").textContent=v.group;
+ makeList(document.getElementById("previewList"),v);makeList(document.getElementById("printList"),v);
+ document.getElementById("prompt").value=prompt;
+ result.hidden=false;statusLine.textContent="已生成指令。 Prompt ready.";
+ result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const p=document.getElementById("prompt");
+ try{await navigator.clipboard.writeText(p.value);statusLine.textContent="已複製指令。 Prompt copied.";result.querySelector("h2").textContent="指令已複製 · Prompt copied";}
+ catch(e){p.focus();p.select();try{if(!document.execCommand("copy"))throw Error();statusLine.textContent="已複製指令。 Prompt copied.";}catch(e2){statusLine.textContent="請手動複製選取的指令。 Copy the selected prompt.";}}
+});
+document.getElementById("print").addEventListener("click",()=>window.print());
+document.getElementById("reset").addEventListener("click",()=>{
+ if(!window.confirm("清除這一組的資料？ Clear this group's menu?"))return;
+ form.reset();result.querySelector("h2").textContent="你的菜單與 AI 指令";update();window.scrollTo({top:0,behavior:"smooth"});
+});
+update();
+</script>
+</body>
+</html>
